@@ -1,0 +1,1242 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="images/qx-logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>BlitzTrader Strategy Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#blitztrader-strategy-json-configuration-documentation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="BlitzTrader Strategy Documentation" class="md-header__button md-logo" aria-label="BlitzTrader Strategy Documentation" data-md-component="logo">
+      
+  <img src="images/qx-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BlitzTrader Strategy Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="BlitzTrader Strategy Documentation" class="md-nav__button md-logo" aria-label="BlitzTrader Strategy Documentation" data-md-component="logo">
+      
+  <img src="images/qx-logo.png" alt="logo">
+
+    </a>
+    BlitzTrader Strategy Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- # BlitzTrader Strategy JSON Configuration Documentation
+
+**Overview**
+
+BlitzTrader strategies are configured using a **JSON configuration format**.
+
+The JSON configuration defines all required information for a trading strategy including:
+
+- Strategy metadata
+- Input parameters
+- Output variables
+- Commands
+- Global commands
+- Exchange configuration -->
+
+<!-- Strategies are implemented in **C#**, compiled into **DLL files**, and configured using **JSON files**.
+
+The JSON configuration is synchronized into the **MySQL `Strategies` table** using a **Python sync script**.
+
+This architecture allows **new strategies to be added without modifying the core application**. -->
+
+<!-- ---
+
+# 2. Strategy Architecture
+
+<div class="highlight"><pre><span></span><code>flowchart TD
+
+A[C# Strategy Code]
+B[Compiled Strategy DLL]
+C[Strategy JSON Configuration]
+D[Python Strategy Sync Script]
+E[MySQL Strategies Table]
+F[BlitzTrader Engine]
+
+A --&gt; B
+B --&gt; C
+C --&gt; D
+D --&gt; E
+E --&gt; F
+</code></pre></div>
+
+---
+
+<!-- # 3. Strategy JSON Structure
+
+Each strategy is defined as an object inside a JSON array.
+
+Example structure:
+
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;StrategyId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GUID&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;StrategyName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;StrategyName&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;AssemblyName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;QX.Blitz.Strategy.StrategyName.dll&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Owner&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OwnerName&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Signal&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;DisplayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Strategy Display Name&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Strategy description&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;StrategyType&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;InputParameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">&quot;OutputVariables&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">&quot;Commands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">&quot;GlobalCommands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">&quot;ExchangeDetails&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+
+---
+
+# 4. Strategy Metadata
+
+Strategy metadata contains basic information about the strategy.
+
+| Field | Type | Required | Description |
+|------|------|----------|-------------|
+| StrategyId | GUID | Yes | Unique identifier for strategy constant_ID |
+| StrategyName | String | Yes | Strategy name |
+| AssemblyName | String | Yes | Strategy DLL |
+| Version | String | Yes | Strategy version |
+| Owner | String | Yes | Strategy owner |
+| Category | String | Yes | Strategy category |
+| DisplayName | String | No | Name shown in UI |
+| Description | String | No | Strategy description |
+| StrategyType | Integer | Yes | Strategy type identifier |
+| Checksum | String | Auto | Change detection hash |
+| CreatedAt | DateTime | Auto | Creation timestamp |
+| UpdatedAt | DateTime | Auto | Last update timestamp |
+| UpdatedBy | String | Auto | Last updated user |
+
+---
+
+# 5. InputParameters
+
+Input parameters define configurable values that control strategy behavior.
+
+These parameters are usually defined in **C# strategy code** using `StrategyParameterAttribute`.
+
+Example C# parameter:
+
+<div class="highlight"><pre><span></span><code><span class="na">[StrategyParameterAttribute(&quot;Multiplier&quot;, 1, &quot;Multiplier&quot;)]</span>
+<span class="k">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Input_Multiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+
+Corresponding JSON configuration:
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Multiplier&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DataType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Int&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;IsVisible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;IsEditable&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;IsReadOnly&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Trade multiplier&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DisplayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Multiplier&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;CategoryName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Misc&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DefaultValue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+### Input Parameter Schema
+
+| Field | Type | Description |
+|------|------|-------------|
+| Name | String | Parameter name |
+| Value | String | Current parameter value |
+| DataType | String | Parameter data type |
+| IsVisible | Boolean | Visible in UI |
+| IsEditable | Boolean | Editable in UI |
+| IsReadOnly | Boolean | Read-only flag |
+| Description | String | Parameter description |
+| DisplayName | String | Label shown in UI |
+| CategoryName | String | UI grouping |
+| DefaultValue | String | Default parameter value |
+
+### Common Parameters
+
+| Parameter | Description |
+|----------|-------------|
+| ClientId | Client identifier |
+| Multiplier | Trade size multiplier |
+| StartTime | Strategy start time |
+| SquareOffTime | Strategy exit time |
+| LossLimitPerLot | Maximum loss allowed |
+| ProfitLimitPerLot | Maximum profit allowed |
+
+---
+
+# 6. OutputVariables
+
+Output variables represent runtime values generated during strategy execution.
+
+Example:
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MTM&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DataType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Double&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+| Field | Type | Description |
+|------|------|-------------|
+| Name | String | Variable name |
+| Value | String | Current value |
+| DataType | String | Variable type |
+
+Example variable:
+
+| Variable | Description |
+|---------|-------------|
+| MTM | Mark-to-Market profit or loss |
+
+---
+
+# 7. Commands
+
+Commands allow external systems or UI components to trigger actions on the strategy.
+
+Example:
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;command-id&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GoFlatOrderCommand&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;CommandInputParameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;InstrumentID&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;Value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;DataType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;String&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+### Command Schema
+
+| Field | Type | Description |
+|------|------|-------------|
+| Id | GUID | Command identifier |
+| Name | String | Command name |
+| CommandInputParameters | Array | Parameters required for command |
+
+### Example Commands
+
+| Command | Description |
+|--------|-------------|
+| GoFlatOrderCommand | Close all positions |
+| ExecuteSignalCommand | Execute trading signals |
+
+---
+
+# 8. GlobalCommands
+
+Global commands define actions that can be triggered from the UI.
+
+Example:
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Square-off all&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;ReferenceCommand&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Go Flat&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+| Field | Type | Description |
+|------|------|-------------|
+| Name | String | Display name |
+| ReferenceCommand | String | Internal command reference |
+
+---
+
+# 9. ExchangeDetails
+
+Defines which exchanges the strategy supports.
+
+Example:
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;algoId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;algoCategoryId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;exchangeSegment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NSEFO&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+### Exchange Schema
+
+| Field | Type | Description |
+|------|------|-------------|
+| algoId | String | Algorithm identifier |
+| algoCategoryId | String | Strategy category identifier |
+| exchangeSegment | String | Exchange segment |
+
+### Supported Exchanges
+
+| Exchange Segment | Description |
+|------------------|-------------|
+| NSECM | NSE Cash Market |
+| BSECM | BSE Cash Market |
+| NSEFO | NSE Futures & Options |
+| BSEFO | BSE Futures & Options |
+
+--- -->
+
+<!-- # 10. JSON to Database Mapping
+
+The Python sync script maps JSON fields to database columns.
+
+| JSON Field | Database Column |
+|-----------|----------------|
+| StrategyId | StrategyId |
+| StrategyName | StrategyName |
+| AssemblyName | AssemblyName |
+| Version | Version |
+| Owner | Owner |
+| Category | Category |
+| DisplayName | DisplayName |
+| Description | Description |
+| StrategyType | StrategyType |
+| Checksum | Checksum |
+| InputParameters | InputParameters |
+| OutputVariables | OutputVariables |
+| Commands | Commands |
+| GlobalCommands | GlobalCommands |
+| ExchangeDetails | ExchangeDetails |
+
+Nested objects are stored as **JSON columns** in the database.
+
+---
+
+# 11. Python Strategy Sync Script
+
+The Python script imports strategy JSON files and synchronizes them with the database.
+
+Example command:
+
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>strategy_sync.py<span class="w"> </span>--file<span class="w"> </span>strategy.json
+</code></pre></div>
+
+### Script Responsibilities
+
+| Operation | Description |
+|----------|-------------|
+| Load JSON | Reads strategy configuration |
+| Normalize Keys | Converts keys to PascalCase |
+| Compute Checksum | Generates SHA256 checksum |
+| Insert / Update | Inserts or updates strategies |
+| Auto-fill Fields | Prevents NULL database errors |
+
+---
+
+# 12. Strategy Lifecycle
+
+<div class="highlight"><pre><span></span><code>flowchart TD
+
+A[Developer writes strategy in C#]
+B[Strategy compiled to DLL]
+C[JSON configuration created]
+D[Python sync script processes JSON]
+E[Stored in MySQL Strategies table]
+F[BlitzTrader engine loads strategy]
+G[Strategy executes trades]
+
+A --&gt; B
+B --&gt; C
+C --&gt; D
+D --&gt; E
+E --&gt; F
+F --&gt; G
+</code></pre></div>
+
+--- -->
+
+<!-- # 13. Strategy JSON Template
+
+Developers can use the following template to create new strategies.
+
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;StrategyId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GENERATE_GUID&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;StrategyName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;StrategyName&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;AssemblyName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;QX.Blitz.Strategy.StrategyName.dll&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Owner&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OwnerName&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Signal&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;DisplayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Strategy Display Name&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Strategy description&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;StrategyType&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+
+<span class="w">    </span><span class="nt">&quot;InputParameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">&quot;OutputVariables&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">&quot;Commands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">&quot;GlobalCommands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+
+<span class="w">    </span><span class="nt">&quot;ExchangeDetails&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;algoId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;algoCategoryId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;exchangeSegment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NSEFO&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+
+--- -->
+
+<!-- # 14. Benefits of JSON Strategy Configuration
+
+Using JSON configuration provides several advantages:
+
+- Easy strategy configuration
+- Dynamic strategy loading
+- Centralized database storage
+- Reduced code modifications
+- Scalable strategy management -->
+
+<h1 id="blitztrader-strategy-json-configuration-documentation">BlitzTrader Strategy JSON Configuration Documentation<a class="headerlink" href="#blitztrader-strategy-json-configuration-documentation" title="Permanent link">&para;</a></h1>
+<p><strong>Overview</strong></p>
+<p>BlitzTrader strategies are configured using a <strong>JSON configuration format</strong>.</p>
+<p>The JSON configuration defines all required information for a trading strategy including:</p>
+<ul>
+<li>Strategy metadata</li>
+<li>Input parameters</li>
+<li>Output variables</li>
+<li>Commands</li>
+<li>Global commands</li>
+<li>Exchange configuration</li>
+</ul>
+<hr />
+<h1 id="strategy-architecture">Strategy Architecture<a class="headerlink" href="#strategy-architecture" title="Permanent link">&para;</a></h1>
+<div class="highlight"><pre><span></span><code>flowchart TD
+
+A[C# Strategy Code]
+B[Compiled Strategy DLL]
+C[Strategy JSON Configuration]
+D[Python Strategy Sync Script]
+E[MySQL Strategies Table]
+F[BlitzTrader Engine]
+
+A --&gt; B
+B --&gt; C
+C --&gt; D
+D --&gt; E
+E --&gt; F
+</code></pre></div>
+<hr />
+<h1 id="strategy-json-structure">Strategy JSON Structure<a class="headerlink" href="#strategy-json-structure" title="Permanent link">&para;</a></h1>
+<p>Each strategy configuration is represented as a <strong>single JSON object</strong>.</p>
+<p>Example structure:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;StrategyId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;STR_0001&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;StrategyName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;StrategyName&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;AssemblyName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;QX.Blitz.Strategy.StrategyName.dll&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Owner&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OwnerName&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Signal&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DisplayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Strategy Display Name&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Strategy description&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;StrategyType&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;InputParameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;OutputVariables&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;Commands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;GlobalCommands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;ExchangeDetails&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Example StrategyId format:</p>
+<div class="highlight"><pre><span></span><code>STR_0001
+STR_0002
+STR_0003
+</code></pre></div>
+<hr />
+<h1 id="available-data-types-in-strategy-json">Available Data Types in Strategy JSON<a class="headerlink" href="#available-data-types-in-strategy-json" title="Permanent link">&para;</a></h1>
+<p>Strategy parameters support the following <strong>data types</strong>.</p>
+<p>These types originate from <strong>C# data types used inside the strategy code</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>JSON DataType</th>
+<th>C# Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Int</td>
+<td>int</td>
+<td>Integer numeric value</td>
+</tr>
+<tr>
+<td>Long</td>
+<td>long</td>
+<td>Large integer value</td>
+</tr>
+<tr>
+<td>Double</td>
+<td>double</td>
+<td>Decimal numeric value</td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td>bool</td>
+<td>True / False value</td>
+</tr>
+<tr>
+<td>Char</td>
+<td>char</td>
+<td>Single character</td>
+</tr>
+<tr>
+<td>String</td>
+<td>string</td>
+<td>Text value</td>
+</tr>
+<tr>
+<td>ByteArray</td>
+<td>byte[]</td>
+<td>Binary data</td>
+</tr>
+<tr>
+<td>DateTime</td>
+<td>DateTime</td>
+<td>Date and time</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>DateTime</td>
+<td>Date only</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>TimeSpan / string</td>
+<td>Time value</td>
+</tr>
+<tr>
+<td>ExchangeClientId</td>
+<td>Custom Type</td>
+<td>Client identifier used for exchange accounts</td>
+</tr>
+<tr>
+<td>Enum</td>
+<td>Enum</td>
+<td>Predefined list values</td>
+</tr>
+<tr>
+<td>Sequence</td>
+<td>int</td>
+<td>Sequential numeric value</td>
+</tr>
+<tr>
+<td>ILe</td>
+<td>long</td>
+<td>Internal numeric type</td>
+</tr>
+<tr>
+<td>ULong</td>
+<td>ulong</td>
+<td>Unsigned long integer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example-c-json-mapping">Example (C# → JSON Mapping)<a class="headerlink" href="#example-c-json-mapping" title="Permanent link">&para;</a></h3>
+<p>C# strategy code:</p>
+<div class="highlight"><pre><span></span><code><span class="na">[StrategyParameterAttribute(&quot;Multiplier&quot;, 1, &quot;Multiplier&quot;)]</span>
+<span class="k">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Input_Multiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>JSON configuration:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Multiplier&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DataType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Int&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h1 id="strategy-metadata">Strategy Metadata<a class="headerlink" href="#strategy-metadata" title="Permanent link">&para;</a></h1>
+<p>Strategy metadata contains basic information about the strategy.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>StrategyId</td>
+<td>String</td>
+<td>Yes</td>
+<td>Unique identifier for strategy (Example: STR_0001)</td>
+</tr>
+<tr>
+<td>StrategyName</td>
+<td>String</td>
+<td>Yes</td>
+<td>Strategy name</td>
+</tr>
+<tr>
+<td>AssemblyName</td>
+<td>String</td>
+<td>Yes</td>
+<td>Strategy DLL name</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>String</td>
+<td>Yes</td>
+<td>Strategy version</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>String</td>
+<td>Yes</td>
+<td>Strategy owner</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>String</td>
+<td>Yes</td>
+<td>Strategy category</td>
+</tr>
+<tr>
+<td>DisplayName</td>
+<td>String</td>
+<td>No</td>
+<td>Name displayed in UI</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>String</td>
+<td>No</td>
+<td>Strategy description</td>
+</tr>
+<tr>
+<td>StrategyType</td>
+<td>Integer</td>
+<td>Yes</td>
+<td>Strategy type identifier</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>String</td>
+<td>Auto</td>
+<td>Configuration change hash</td>
+</tr>
+</tbody>
+</table>
+<!-- | CreatedAt | DateTime | Auto | Creation timestamp |
+| UpdatedAt | DateTime | Auto | Last update timestamp |
+| UpdatedBy | String | Auto | Last updated user | -->
+
+<hr />
+<h1 id="inputparameters">InputParameters<a class="headerlink" href="#inputparameters" title="Permanent link">&para;</a></h1>
+<p>Input parameters define configurable values that control strategy behavior.</p>
+<p>These parameters are usually defined in <strong>C# strategy code</strong> using <code>StrategyParameterAttribute</code>.</p>
+<p>Example C# parameter:</p>
+<div class="highlight"><pre><span></span><code><span class="na">[StrategyParameterAttribute(&quot;Multiplier&quot;, 1, &quot;Multiplier&quot;)]</span>
+<span class="k">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Input_Multiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>Corresponding JSON configuration:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Multiplier&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DataType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Int&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;IsVisible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;IsEditable&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;IsReadOnly&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Trade multiplier&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DisplayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Multiplier&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;CategoryName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Misc&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DefaultValue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="input-parameter-fields">Input Parameter Fields<a class="headerlink" href="#input-parameter-fields" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Parameter name</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Current parameter value</td>
+</tr>
+<tr>
+<td>DataType</td>
+<td>Parameter data type</td>
+</tr>
+<tr>
+<td>IsVisible</td>
+<td>Visible in UI</td>
+</tr>
+<tr>
+<td>IsEditable</td>
+<td>Editable in UI</td>
+</tr>
+<tr>
+<td>IsReadOnly</td>
+<td>Read-only flag</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Parameter description</td>
+</tr>
+<tr>
+<td>DisplayName</td>
+<td>UI label</td>
+</tr>
+<tr>
+<td>CategoryName</td>
+<td>UI category</td>
+</tr>
+<tr>
+<td>DefaultValue</td>
+<td>Default parameter value</td>
+</tr>
+</tbody>
+</table>
+<h3 id="common-parameters">Common Parameters<a class="headerlink" href="#common-parameters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClientId</td>
+<td>Client identifier</td>
+</tr>
+<tr>
+<td>Multiplier</td>
+<td>Trade size multiplier</td>
+</tr>
+<tr>
+<td>StartTime</td>
+<td>Strategy start time</td>
+</tr>
+<tr>
+<td>SquareOffTime</td>
+<td>Strategy exit time</td>
+</tr>
+<tr>
+<td>LossLimitPerLot</td>
+<td>Maximum loss allowed</td>
+</tr>
+<tr>
+<td>ProfitLimitPerLot</td>
+<td>Maximum profit allowed</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="outputvariables">OutputVariables<a class="headerlink" href="#outputvariables" title="Permanent link">&para;</a></h1>
+<p>Output variables represent runtime values generated during strategy execution.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MTM&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DataType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Double&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>String</td>
+<td>Variable name</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>String</td>
+<td>Current value</td>
+</tr>
+<tr>
+<td>DataType</td>
+<td>String</td>
+<td>Variable type</td>
+</tr>
+</tbody>
+</table>
+<p>Example variable:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MTM</td>
+<td>Mark-to-Market profit or loss</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h1>
+<p>Commands allow external systems or UI components to trigger actions on the strategy.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;command-id&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GoFlatOrderCommand&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;CommandInputParameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;InstrumentID&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;Value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;DataType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;String&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="command-fields">Command Fields<a class="headerlink" href="#command-fields" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Id</td>
+<td>Command identifier</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Command name</td>
+</tr>
+<tr>
+<td>CommandInputParameters</td>
+<td>Parameters required for command</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example-commands">Example Commands<a class="headerlink" href="#example-commands" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GoFlatOrderCommand</td>
+<td>Close all open positions</td>
+</tr>
+<tr>
+<td>ExecuteSignalCommand</td>
+<td>Execute trading signals</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="globalcommands">GlobalCommands<a class="headerlink" href="#globalcommands" title="Permanent link">&para;</a></h1>
+<p>Global commands define actions that can be triggered from the UI.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Square-off all&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;ReferenceCommand&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Go Flat&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Display name</td>
+</tr>
+<tr>
+<td>ReferenceCommand</td>
+<td>Internal command reference</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="exchangedetails">ExchangeDetails<a class="headerlink" href="#exchangedetails" title="Permanent link">&para;</a></h1>
+<p>Defines which exchanges the strategy supports.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;algoId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;algoCategoryId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;exchangeSegment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NSEFO&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="exchange-fields">Exchange Fields<a class="headerlink" href="#exchange-fields" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>algoId</td>
+<td>Algorithm identifier</td>
+</tr>
+<tr>
+<td>algoCategoryId</td>
+<td>Strategy category identifier</td>
+</tr>
+<tr>
+<td>exchangeSegment</td>
+<td>Exchange segment</td>
+</tr>
+</tbody>
+</table>
+<h3 id="supported-exchanges">Supported Exchanges<a class="headerlink" href="#supported-exchanges" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Exchange Segment</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NSECM</td>
+<td>NSE Cash Market</td>
+</tr>
+<tr>
+<td>BSECM</td>
+<td>BSE Cash Market</td>
+</tr>
+<tr>
+<td>NSEFO</td>
+<td>NSE Futures &amp; Options</td>
+</tr>
+<tr>
+<td>BSEFO</td>
+<td>BSE Futures &amp; Options</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="strategy-json-template">Strategy JSON Template<a class="headerlink" href="#strategy-json-template" title="Permanent link">&para;</a></h1>
+<p>Developers can use the following template to create new strategies.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;StrategyId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;STR_0001&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;StrategyName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;StrategyName&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;AssemblyName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;QX.Blitz.Strategy.StrategyName.dll&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Owner&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OwnerName&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Signal&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;DisplayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Strategy Display Name&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Strategy description&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;StrategyType&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+
+<span class="w">  </span><span class="nt">&quot;InputParameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;OutputVariables&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;Commands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;GlobalCommands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+
+<span class="w">  </span><span class="nt">&quot;ExchangeDetails&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;algoId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;algoCategoryId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;exchangeSegment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NSEFO&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.expand", "navigation.instant", "toc.integrate", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,37 @@
+site_name: BlitzTrader Strategy Documentation
+
+theme:
+  name: material
+  logo: images/qx-logo.png
+  favicon: images/qx-logo.png
+
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.instant
+    - navigation.top
+    - toc.integrate
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.tabbed
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.arithmatex
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+extra:
+  generator: false
+
+extra_css:
+  - styles/extra.css

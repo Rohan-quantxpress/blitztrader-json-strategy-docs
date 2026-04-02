@@ -1,0 +1,19 @@
+/* Clean professional spacing */
+.md-typeset h1, .md-typeset h2 {
+  font-weight: 600;
+}
+
+/* Code block styling */
+.md-typeset pre code {
+  font-size: 13px;
+}
+
+/* Better table spacing */
+.md-typeset table {
+  font-size: 14px;
+}
+
+/* Remove excessive width */
+.md-grid {
+  max-width: 1400px;
+}
