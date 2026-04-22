@@ -647,15 +647,26 @@
 <h1 id="blitztrader-strategy-json-configuration-documentation">BlitzTrader Strategy JSON Configuration Documentation<a class="headerlink" href="#blitztrader-strategy-json-configuration-documentation" title="Permanent link">&para;</a></h1>
 <hr />
 <h2 id="1-overview">1. Overview<a class="headerlink" href="#1-overview" title="Permanent link">&para;</a></h2>
-<p>BlitzTrader strategies are configured using a JSON-based configuration format.</p>
-<p>This configuration defines:</p>
+<!-- BlitzTrader strategies are configured using a JSON-based configuration format.
+
+This configuration defines:
+
+* Strategy metadata
+* Input parameters
+* Output variables
+* Commands
+* Global commands
+* Exchange configuration -->
+
+<p>Blitz Strategies are programmable logic written in C# using the Blitz Strategy Framework and SDK. Each strategy is hosted and executed on the server side. The web-based UI dashboard provides traders and users with a mechanism to interact with server-side strategy instances in real time.</p>
+<p>To enable this interaction, every strategy includes a Strategy JSON definition. This JSON defines and maps each input parameter—specifying how it should be rendered in the UI for user input.</p>
+<p>For example, if an input accepts values like "Buy" or "Sell," it can be defined with an <code>OrderSide</code> data type in the JSON. The UI dashboard then automatically renders the appropriate control (e.g., a dropdown or toggle) with proper usability and validation.</p>
+<p>The Strategy JSON must be defined for every strategy, with all input parameters properly mapped to ensure correct UI rendering and validation.</p>
+<p>Additionally, the JSON definition supports:</p>
 <ul>
-<li>Strategy metadata</li>
-<li>Input parameters</li>
-<li>Output variables</li>
-<li>Commands</li>
-<li>Global commands</li>
-<li>Exchange configuration</li>
+<li><strong>Market Variables</strong> – Map an actual Instrument.</li>
+<li><strong>Commands</strong> – Actions a user can trigger from the UI (e.g., GoFlat, EnterLong, PrintStatus, etc.)</li>
+<li><strong>Output Variables</strong> – Runtime values of output variables (e.g., P&amp;L, current position, signal status)</li>
 </ul>
 <hr />
 <h2 id="2-strategy-architecture">2. Strategy Architecture<a class="headerlink" href="#2-strategy-architecture" title="Permanent link">&para;</a></h2>
